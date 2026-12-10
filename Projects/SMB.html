@@ -32,7 +32,7 @@
 							<!-- <li><a href="../index.html">Featured Projects</a></li>
 							<li><a href="../aboutme.html">About Me</a></li>
 							<li><a href="../Projects.html">All Projects</a></li> -->
-							
+
 							<li class="active"><a rel="noopener noreferrer" target="_self" href="SMB.html">Super Mario Bros</a></li>
 						</ul>
 						<ul class="icons">
@@ -46,145 +46,196 @@
 					<div id="main">
 						<!-- Post -->
 						<section class="post">
-							<!-- <header class="major">
-								<h1>Diji-Engine & Pacman</h1>
-							</header>
-							<hr />
-							<h2>About the Engine & Pacman</h2> -->
 							<div class="box">
 								<p>
-									Nameless Engine is the third chapter in my journey to learn game engine development. With each engine I've built, I've pushed myself further, experimenting with engine architecture, design patterns and reusable gameplay systems.
+									<span class="image right">
+										<video autoplay muted loop playsinline><source src="../images/SMB/Bowser.mp4" type="video/mp4"></video>
+									</span>
+									A remake of <strong>Super Mario Bros.</strong> (NES, 1985) in <strong>C++20</strong>, built on <strong>Nameless</strong>, the third game engine I've written, on top of <strong>SFML 3</strong>.
+									<strong>All 32 levels</strong> are in, from 1-1 to 8-4, plus a <strong>level editor</strong> to build and play your own.
 									<br><br>
-									This time, I wanted to tackle one of the biggest challenges in game development: physics. Sure, I could have used an existing physics library, but where's the fun in that? Instead, I built my own physics engine from the ground up. And what better way to put it to the test than by recreating the movement and feel of Super Mario Bros.?
+									Nameless was meant to improve on the engine before it in one area above all: <strong>physics</strong>. Sure, I could have used an existing physics library, but where's the fun in that? Instead, I built my own 2D physics engine from the ground up. And what better way to put it to the test than the platformer everyone knows?
 									<br><br>
-									Super Mario Bros. was built entirely from scratch using my custom C++ game engine. However, this project was never meant to be just a clone. It became a playground for testing and improving the engine's capabilities.
-									<br><br>
-									The engine now includes systems for rendering, input handling, collision detection, scene management, resource loading, component management, and much more. But the heart of the project is the custom physics engine, making Nameless Engine my most ambitious and technically challenging project so far.
+									The game also had to feel like the original, not just look like it. So every level, enemy and number was checked against the NES version: the disassembly, frame data and level maps. Where no source had the answer, it came down to trial and error.
 								</p>
 							</div>
+
 							<hr />
-							<header>
-								<section>
-									<h2>Engine Architecture</h2>
-									<div class="col-6 col-12-small">
-										<p>
-											The main focus of Nameless Engine was the physics system. To support this, the fixed update loop received a major upgrade, allowing the engine to handle physics calculations in a more reliable and consistent way.
-										</p>
 
-										<p>
-											<span class="image left"><img src="../images/SMB/engine.png" alt="" /></span>
-										</p>
+							<h2 id="play">Play it in your browser</h2>
+							<p>This is the full game, compiled to WebAssembly with Emscripten. The download is about 10 MB, so it only starts when you click.</p>
 
-										<h3>Some Core Features</h3>
-										<ul>
-											<li><strong>Physics World Integration:</strong> The physics engine runs inside its own isolated physics world, making it modular and easy to integrate into other engines or projects.</li>
-											<li><strong>Collision Optimization:</strong> Implemented broad and narrow-phase collision detection, spatial partitioning, optimized collision algorithms, multithreading, and other techniques to improve performance.</li>
-											<li><strong>Collision Dispatcher:</strong> Automatically detects collisions and dispatches events to the relevant objects, keeping gameplay systems clean and flexible.</li>
-										</ul>
+							<div class="web-game">
+								<canvas id="canvas" width="1920" height="1080" tabindex="-1" oncontextmenu="event.preventDefault()"></canvas>
+								<div class="web-game__overlay" id="gameOverlay" style="background-image: url('../images/SMB/GamePoster.jpg');">
+									<span class="button large" id="gameButton">Load the game</span>
+									<span class="web-game__status" id="gameStatus">About 10 MB</span>
+									<progress id="gameProgress" value="0" max="100" hidden></progress>
+								</div>
+								<button type="button" class="web-game__fullscreen" id="gameFullscreen" title="Full screen" aria-label="Full screen" hidden>&#x26F6;</button>
+							</div>
 
-										<p>
-											Building Nameless Engine taught me far more than just how to write a game. It gave me hands-on experience with C++, software architecture, design patterns and the fundamental systems that power modern game engines.
-											<br><br>
-											Instead of only learning how to use an engine, I learned how engines are built. Understanding systems like rendering, physics, input, object management, ECS etc.. allows me to approach any engine, whether it's Unity, Unreal Engine, Godot, or a custom in-house engine. 
-											<br><br>
-											With a deeper understanding of what is happening behind the scenes. My knowledge can easily be transferred to any engine, making me a more versatile and effective gameplay programmer.
-										</p>
+							<div class="table-wrapper">
+								<table>
+									<thead>
+										<tr>
+											<th>Action</th>
+											<th>Keyboard</th>
+											<th>Controller</th>
+										</tr>
+									</thead>
+									<tbody>
+										<tr><td>Move</td><td>A / D or &larr; / &rarr;</td><td>D-pad</td></tr>
+										<tr><td>Jump (hold to jump higher)</td><td>W, &uarr; or Space</td><td>A or D-pad &uarr;</td></tr>
+										<tr><td>Run / Fireball</td><td>Left Shift (fireball also on C)</td><td>X (fireball also on B)</td></tr>
+										<tr><td>Crouch / Enter a pipe</td><td>S or &darr;</td><td>D-pad &darr;</td></tr>
+										<tr><td>Climb a vine</td><td>W / S or &uarr; / &darr;</td><td>D-pad &uarr; / &darr;</td></tr>
+										<tr><td>Pause</td><td>Enter or Esc</td><td>Start or Back</td></tr>
+										<tr><td>Menus</td><td>W / S or &uarr; / &darr;, Enter to confirm</td><td>D-pad, A or Start to confirm</td></tr>
+									</tbody>
+								</table>
+							</div>
+							<p>Prefer to play it natively? A Windows build is on the <a rel="noopener noreferrer" target="_blank" href="https://github.com/DijiOfficial/SuperMarioBros/releases/tag/v2.0">releases page</a>.</p>
 
-										<p>My engine as a lot more to offer than what I could reasonably present in here. So feel free to explore the code on GitHub!</p>
-									</div>
-								</section>
+							<hr />
 
-								<h2>Want to play the game?</h2>
-                                    <p>Coming Soon to Web</p>
+							<h2>What's in it</h2>
+							<ul>
+								<li><strong>All 32 levels</strong>, with the original layouts and enemy placements.</li>
+								<li><strong>Every warp:</strong> pipes into bonus rooms and back, vines up to coin heaven, and both warp zones (1-2 and 4-2).</li>
+								<li><strong>The maze castles</strong> (4-4, 7-4 and 8-4) loop you back if you take the wrong path.</li>
+								<li><strong>Bowser</strong> at the end of every castle: hammers, fire breath, the bridge and the axe. Beat a fake Bowser with fireballs and he turns back into the enemy he really was, just like in the original.</li>
+								<li><strong>Hard mode</strong> from world 5 on: shorter lifts and extra enemies.</li>
+								<li><strong>The full cast</strong>, from Goombas and Koopas to Hammer Bros, Lakitu, Bloopers and Cheep Cheeps, plus every power-up, lift, springboard and checkpoint.</li>
+								<li><strong>Themes:</strong> day, night, underground, underwater and castle palettes.</li>
+							</ul>
 
-                                
-    <!-- <div class="spinner" id="spinner"></div>
-    <div class="emscripten" id="status"></div>
-    <div class="emscripten">
-        <progress hidden id="progress" max="100" value="0"></progress>
-    </div>
-    <div class="emscripten_border">
-        <canvas class="emscripten" id="canvas" oncontextmenu="event.preventDefault()" tabindex="-1"></canvas>
-    </div>
-    <script>
-        var statusElement = document.getElementById("status"),
-            progressElement = document.getElementById("progress"),
-            spinnerElement = document.getElementById("spinner"),
-            canvasElement = document.getElementById("canvas"),
-            outputElement = document.getElementById("output");
+							<div class="row gtr-50">
+								<div class="col-6 col-12-small clip"><video autoplay muted loop playsinline><source src="../images/SMB/TitleScreen.mp4" type="video/mp4"></video><p>The title screen</p></div>
+								<div class="col-6 col-12-small clip"><video autoplay muted loop playsinline><source src="../images/SMB/Gameplay11.mp4" type="video/mp4"></video><p>Mushroom in 1-1</p></div>
+								<div class="col-6 col-12-small clip"><video autoplay muted loop playsinline><source src="../images/SMB/FireMario.mp4" type="video/mp4"></video><p>Fire flower</p></div>
+								<div class="col-6 col-12-small clip"><video autoplay muted loop playsinline><source src="../images/SMB/Star.mp4" type="video/mp4"></video><p>Star power</p></div>
+								<div class="col-6 col-12-small clip"><video autoplay muted loop playsinline><source src="../images/SMB/BonusRoom.mp4" type="video/mp4"></video><p>Bonus rooms</p></div>
+								<div class="col-6 col-12-small clip"><video autoplay muted loop playsinline><source src="../images/SMB/WarpZone.mp4" type="video/mp4"></video><p>The 1-2 warp zone</p></div>
+								<div class="col-6 col-12-small clip"><video autoplay muted loop playsinline><source src="../images/SMB/Platforms13.mp4" type="video/mp4"></video><p>Treetops and lifts in 1-3</p></div>
+								<div class="col-6 col-12-small clip"><video autoplay muted loop playsinline><source src="../images/SMB/FireBar.mp4" type="video/mp4"></video><p>Fire bars in 1-4</p></div>
+								<div class="col-6 col-12-small clip"><video autoplay muted loop playsinline><source src="../images/SMB/Flagpole.mp4" type="video/mp4"></video><p>The flagpole</p></div>
+								<div class="col-6 col-12-small clip"><video autoplay muted loop playsinline><source src="../images/SMB/Vine.mp4" type="video/mp4"></video><p>A vine up to coin heaven</p></div>
+								<div class="col-6 col-12-small clip"><video autoplay muted loop playsinline><source src="../images/SMB/Underwater.mp4" type="video/mp4"></video><p>Swimming</p></div>
+								<div class="col-6 col-12-small clip"><img src="../images/SMB/NightLevel.png" alt="A night level" /><p>Night palette</p></div>
+							</div>
 
-        if (outputElement) {
-            outputElement.value = "";
-        }
+							<hr />
 
-        canvasElement.addEventListener("webglcontextlost", e => {
-            alert("WebGL context lost. You will need to reload the page.");
-            e.preventDefault();
-        }, false);
+							<h2>The level editor</h2>
+							<p>
+								The editor started as a tool for me. Typing 32 levels into data files by hand, tile by tile, was not going to happen, so I built an editor to make them faster.
+								It ended up good enough that I made it a full part of the game, so players can build their own levels with the same tiles, enemies and rules as the real ones. Think Super Mario Maker on the NES. Every original level can be loaded, changed and saved as your own.
+							</p>
 
-        var Module = {
-            print: function(...e) {
-                console.log(...e);
-                if (outputElement) {
-                    var t = e.join(" ");
-                    outputElement.value += t + "\n";
-                    outputElement.scrollTop = outputElement.scrollHeight;
-                }
-            },
-            canvas: canvasElement,
-            setStatus: function(e) {
-                if (Module.setStatus.last ??= { time: Date.now(), text: "" }, e !== Module.setStatus.last.text) {
-                    var t = e.match(/([^(]+)\((\d+(\.\d+)?)\/(\d+)\)/),
-                        n = Date.now();
-                    if (t && n - Module.setStatus.last.time < 30) return;
-                    Module.setStatus.last.time = n;
-                    Module.setStatus.last.text = e;
-                    if (t) {
-                        e = t[1];
-                        progressElement.value = 100 * parseInt(t[2]);
-                        progressElement.max = 100 * parseInt(t[4]);
-                        progressElement.hidden = false;
-                        spinnerElement.hidden = false;
-                    } else {
-                        progressElement.value = null;
-                        progressElement.max = null;
-                        progressElement.hidden = true;
-                        if (!e) {
-                            spinnerElement.style.display = "none";
-                        }
-                    }
-                    if (e) {
-                        statusElement.innerHTML = e;
-                    }
-                }
-            },
-            totalDependencies: 0,
-            monitorRunDependencies: function(e) {
-                this.totalDependencies = Math.max(this.totalDependencies, e);
-                Module.setStatus(e ? "Preparing... (" + (this.totalDependencies - e) + "/" + this.totalDependencies + ")" : "All downloads complete.");
-            }
-        };
+							<div class="row gtr-50">
+								<div class="col-6 col-12-small clip"><video autoplay muted loop playsinline><source src="../images/SMB/EditorLoadMenu.mp4" type="video/mp4"></video><p>Loading one of the original levels</p></div>
+								<div class="col-6 col-12-small clip"><video autoplay muted loop playsinline><source src="../images/SMB/EditorBuild.mp4" type="video/mp4"></video><p>Building with the block palette</p></div>
+								<div class="col-6 col-12-small clip"><video autoplay muted loop playsinline><source src="../images/SMB/EditorSave.mp4" type="video/mp4"></video><p>Saving with the on-screen keyboard</p></div>
+								<div class="col-6 col-12-small clip"><video autoplay muted loop playsinline><source src="../images/SMB/EditorTheme.mp4" type="video/mp4"></video><p>Switching themes</p></div>
+								<div class="col-12 clip"><video autoplay muted loop playsinline><source src="../images/SMB/PlayTest.mp4" type="video/mp4"></video><p>Play testing straight from the editor</p></div>
+							</div>
 
-        Module.setStatus("Downloading...");
+							<ul>
+								<li><strong>Play testing:</strong> press Play to drop Mario into the level right where you are, warps and bonus rooms included, then jump straight back into editing.</li>
+								<li><strong>Warps:</strong> place a pipe, pick where it goes (a new bonus room, an existing map or another level) and set where Mario comes back out.</li>
+								<li><strong>Moving lifts, balance lifts, fire bars and maze loops</strong>, each with their own direction, range or path.</li>
+								<li><strong>Works fully on a controller,</strong> including naming your level with an on-screen keyboard.</li>
+								<li><strong>Never refuses silently:</strong> if the editor won't do something (like saving a warp without a way back), it tells you why on screen.</li>
+							</ul>
 
-        window.onerror = function(e) {
-            Module.setStatus("Exception thrown, see JavaScript console");
-            spinnerElement.style.display = "none";
-            Module.setStatus = e => {
-                if (e) console.error("[post-exception status] " + e);
-            }
-        }
-    </script>
-    <script async src="../assets/js/Pacman.js"></script> -->
+							<hr />
 
+							<h2>Under the hood</h2>
 
-							</header>
+							<h3>Recreating the original</h3>
+							<p>
+								The goal was to match the original's behaviour without copying any code. The main sources were the SMB disassembly for enemy data, hitboxes and special rules, SMBpedia and Data Crystal for movement and jump physics, and full level maps to check layouts tile by tile.
+								<br><br>
+								Gravity is the best example of where the sources ran out and trial and error took over. Mario's world has far more gravity than you'd guess: <strong>2940 pixels per second squared</strong>, about six times Earth's gravity if a block were a metre. Mario only gets his floaty jump because holding the jump button lowers his gravity while he's going up.
+								<br><br>
+								Mario and every enemy use the original bounding boxes from the disassembly, which is why stomps and near-misses feel right.
+							</p>
+
+							<h3>The Nameless engine</h3>
+							<p>
+								Nameless is the third engine I've built, after <a href="Pacman.html">Diji-Engine</a> (the engine behind my Pac-Man) and my <a href="SFML.html">SFML engine</a>. It was built alongside this game: every time Mario needed something, the engine got it.
+								It follows the C++ Core Guidelines and patterns from Game Programming Patterns, with ideas taken from Unity (the component pipeline) and Unreal (events, interfaces and input).
+							</p>
+							<div class="table-wrapper">
+								<table>
+									<thead>
+										<tr>
+											<th>System</th>
+											<th>SFML-Engine</th>
+											<th>Nameless</th>
+										</tr>
+									</thead>
+									<tbody>
+										<tr><td><strong>Physics</strong></td><td>Simple box overlap checks</td><td>A full 2D physics engine: rigid bodies, SAT, two AABB trees, sleeping, triggers, friction</td></tr>
+										<tr><td><strong>Game loop</strong></td><td>Fixed-step updates</td><td>Physics, sleeping and timelines built into the loop, plus interpolated drawing so it's smooth at any refresh rate</td></tr>
+										<tr><td><strong>Rendering</strong></td><td>Every object drawn every frame</td><td>Render chunks, layer-by-layer drawing, a draw cache, sprite batching and pixel snapping</td></tr>
+										<tr><td><strong>Textures</strong></td><td>Copied into each object</td><td>Shared through a flyweight handle, loaded once</td></tr>
+										<tr><td><strong>Animation</strong></td><td>Basic sprite swapping</td><td>Sprite sheet animations, plus timelines for keyframed movement</td></tr>
+										<tr><td><strong>Events</strong></td><td>Typed events</td><td>Same events, plus a registry that cleans up listeners when objects die</td></tr>
+										<tr><td><strong>Interfaces</strong></td><td>None</td><td>An interface registry, so game code can ask "is this object bumpable?" without knowing its type</td></tr>
+										<tr><td><strong>Data</strong></td><td>Hard-coded values</td><td>A JSON loader; every tuning value and level lives in data files</td></tr>
+									</tbody>
+								</table>
+							</div>
+
+							<h3>The engine loop</h3>
+							<p>
+								<span class="image left"><img src="../images/SMB/PipelineNameless.png" alt="The Nameless engine loop, with the new physics, interpolation, timeline and rendering steps marked" /></span>
+								Physics runs at a fixed <strong>60 steps per second</strong>, no matter the frame rate. On a slow frame it runs several times to catch up; on a fast one it may not run at all.
+								<br><br>
+								Between two physics steps, moving objects are drawn at an <strong>interpolated</strong> position, so movement stays smooth on a 144 Hz or 240 Hz screen.
+								<br><br>
+								Game logic then runs in a fixed order: timers, <code>Update</code>, timelines, callbacks queued for the next tick, then <code>LateUpdate</code>, where the camera follows Mario.
+								<br><br>
+								While the game is paused, only input and rendering run, which is how the pause menu works.
+								<br><br>
+								Scenes are switched and objects destroyed at the <strong>end of the frame</strong>, never in the middle of one, so nothing disappears while something else is still using it.
+								<br><br>
+								Steps marked <strong>NEW</strong> in the diagram didn't exist in my previous engine.
+							</p>
+
+							<h3>The physics engine</h3>
+							<p>I could have used Box2D. Now I understand why that would have been the safer choice: good resources on writing a physics engine are hard to find, so it took a lot of research and fixing problems one by one. But I can now say I built a 2D physics engine that runs a whole Mario game. Each physics step goes through:</p>
+							<ol>
+								<li><strong>Predict:</strong> every moving collider works out where it wants to be at the end of the step.</li>
+								<li><strong>Broad phase:</strong> two dynamic AABB trees, one for the level and one for moving objects, find which pairs might touch.</li>
+								<li><strong>Narrow phase:</strong> the Separating Axis Theorem checks the actual shapes and gives the collision normal and depth.</li>
+								<li><strong>Collision events:</strong> collisions and triggers become enter, stay and exit events for the gameplay code.</li>
+								<li><strong>Resolve:</strong> colliders are pushed out along the normal, and friction is applied.</li>
+								<li><strong>Sleep check:</strong> objects that have barely moved for a while are put to sleep until something wakes them.</li>
+							</ol>
+							<p>Along the way it had to solve the problems every platformer runs into: Mario catching on the seams between tiles (a floor made of hundreds of boxes has to feel like one), lifts carrying Mario without pushing him through walls, and hitboxes that follow the original's boxes rather than the sprites, which is what makes near-misses feel fair.</p>
+
+							<h3>Rendering and data</h3>
+							<ul>
+								<li><strong>Render chunks:</strong> only the chunks the camera can see are drawn, and the draw list is only rebuilt when they change.</li>
+								<li><strong>Sprite batching:</strong> sprites that share a texture are merged into a single draw call.</li>
+								<li><strong>Pixel snapping:</strong> the camera snaps to whole screen pixels, so tiles never show thin seams while scrolling.</li>
+								<li><strong>Data-driven:</strong> every tile, enemy and setting lives in JSON files, and levels are text files of 3-digit tile ids. Tuning a number needs a restart, not a rebuild, and the editor reads and writes the same format the game loads.</li>
+							</ul>
+							<p>The natural next step is an <strong>Entity Component System</strong>, so an enemy could be described entirely in a data file without writing any code.</p>
+
+							<p>There's a lot more in the engine than I could reasonably present here. The <a rel="noopener noreferrer" target="_blank" href="https://github.com/DijiOfficial/SuperMarioBros">GitHub page</a> goes into every system in detail, mistakes included.</p>
+
+							<p><em>This is a non-commercial fan project made to learn game and engine programming. Super Mario Bros., its characters, graphics and music belong to Nintendo.</em></p>
 
 							<ul class="actions fit">
-								<li><a rel="noopener noreferrer" target="_blank" href="https://github.com/DijiOfficial/SimplePlatformer" class="button primary fit icon solid fa-search">Github Page</a></li>
+								<li><a rel="noopener noreferrer" target="_blank" href="https://github.com/DijiOfficial/SuperMarioBros" class="button primary fit icon brands fa-github">Github Page</a></li>
+								<li><a rel="noopener noreferrer" target="_blank" href="https://github.com/DijiOfficial/SuperMarioBros/releases/tag/v2.0" class="button fit icon solid fa-download">Download for Windows</a></li>
 							</ul>
 							<hr />
-							
+
 						</section>
 					</div>
 
@@ -216,6 +267,117 @@
 					<ul><li>&copy; Untitled</li><li>Original Design: <a rel="noopener noreferrer" target="_blank" href="https://html5up.net">HTML5 UP</a></li></ul>
 				</div>
 			</div>
+
+		<!-- Web game -->
+			<script>
+				(function () {
+					const buildPath = '../assets/js/SuperMarioBros/';
+					const canvasElement = document.getElementById('canvas');
+					const overlayElement = document.getElementById('gameOverlay');
+					const buttonElement = document.getElementById('gameButton');
+					const statusElement = document.getElementById('gameStatus');
+					const progressElement = document.getElementById('gameProgress');
+					const fullscreenElement = document.getElementById('gameFullscreen');
+					const frameElement = canvasElement.parentElement;
+					let state = 'idle';
+
+					function showError(text) {
+						state = 'error';
+						fullscreenElement.hidden = true;
+						if (document.fullscreenElement) {
+							document.exitFullscreen();
+						}
+						overlayElement.classList.remove('is-hidden');
+						buttonElement.hidden = true;
+						progressElement.hidden = true;
+						statusElement.textContent = text;
+					}
+
+					function loadGame() {
+						state = 'loading';
+						buttonElement.hidden = true;
+						statusElement.textContent = 'Downloading...';
+
+						window.Module = {
+							canvas: canvasElement,
+							noInitialRun: true,
+							locateFile: (path) => buildPath + path,
+							print: (text) => console.log(text),
+							printErr: (text) => console.error(text),
+							setStatus: (text) => {
+								const match = text.match(/([^(]+)\((\d+(\.\d+)?)\/(\d+)\)/);
+								if (match) {
+									statusElement.textContent = match[1];
+									progressElement.value = parseInt(match[2]) * 100;
+									progressElement.max = parseInt(match[4]) * 100;
+									progressElement.hidden = false;
+								} else if (text) {
+									statusElement.textContent = text;
+								}
+							},
+							onRuntimeInitialized: () => {
+								state = 'ready';
+								progressElement.hidden = true;
+								statusElement.textContent = '';
+								buttonElement.textContent = 'Click to play';
+								buttonElement.hidden = false;
+							}
+						};
+
+						const script = document.createElement('script');
+						script.src = buildPath + 'SuperMarioBros.js';
+						script.async = true;
+						script.onerror = () => showError('The game could not be loaded, try reloading the page');
+						document.body.appendChild(script);
+					}
+
+					overlayElement.addEventListener('click', () => {
+						if (state === 'idle') {
+							loadGame();
+						} else if (state === 'ready') {
+							state = 'running';
+							overlayElement.classList.add('is-hidden');
+							fullscreenElement.hidden = false;
+							canvasElement.focus();
+							window.Module.callMain([]);
+						}
+					});
+
+					fullscreenElement.addEventListener('click', async () => {
+						try {
+							if (document.fullscreenElement) {
+								await document.exitFullscreen();
+							} else {
+								await frameElement.requestFullscreen();
+							}
+						} catch (err) {
+							console.error(err);
+						}
+						canvasElement.focus();
+					});
+
+					document.addEventListener('fullscreenchange', () => {
+						const isFullscreen = document.fullscreenElement === frameElement;
+						fullscreenElement.title = isFullscreen ? 'Exit full screen' : 'Full screen';
+						fullscreenElement.setAttribute('aria-label', fullscreenElement.title);
+						canvasElement.focus();
+					});
+
+					canvasElement.addEventListener('mousedown', () => canvasElement.focus());
+
+					const scrollKeys = ['Space', 'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight'];
+					canvasElement.addEventListener('keydown', (e) => {
+						if (scrollKeys.includes(e.code)) {
+							e.preventDefault();
+						}
+					});
+
+					canvasElement.addEventListener('webglcontextlost', (e) => {
+						e.preventDefault();
+						showError('The graphics context was lost, reload the page to play again');
+					}, false);
+				})();
+			</script>
 
 		<!-- Scripts -->
 			<script src="../assets/js/jquery.min.js"></script>

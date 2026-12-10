@@ -5110,3 +5110,127 @@ body.modal-open {
 .project-tags span:nth-child(3) { transition-delay: .15s; }
 .project-tags span:nth-child(4) { transition-delay: .20s; }
 .project-tags span:nth-child(5) { transition-delay: .25s; }
+
+/* Web game embed */
+.web-game {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    margin: 0 0 1.5rem 0;
+    background: #000;
+    overflow: hidden;
+}
+
+.web-game canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+    image-rendering: pixelated;
+    outline: none;
+}
+
+.web-game__overlay {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    background: rgba(0, 0, 0, .7) center / cover no-repeat;
+    background-blend-mode: darken;
+    color: #fff;
+    cursor: pointer;
+    text-align: center;
+}
+
+.web-game__overlay.is-hidden {
+    display: none;
+}
+
+.web-game__overlay .button {
+    box-shadow: inset 0 0 0 2px #fff;
+    color: #fff !important;
+}
+
+.web-game__overlay .button:hover {
+    box-shadow: inset 0 0 0 2px #18bfef;
+    color: #18bfef !important;
+}
+
+.web-game__status {
+    font-family: "Source Sans Pro", Helvetica, sans-serif;
+    font-size: .9rem;
+    letter-spacing: .05rem;
+    text-shadow: 0 1px 3px #000;
+}
+
+.web-game__overlay progress {
+    width: 40%;
+}
+
+.web-game__fullscreen {
+    position: absolute;
+    left: .75rem;
+    top: .75rem;
+    width: 2.75rem;
+    height: 2.75rem;
+    min-width: 0;
+    padding: 0;
+    line-height: 1;
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
+    background: rgba(0, 0, 0, .6);
+    color: #fff !important;
+    font-family: Arial, sans-serif;
+    font-size: 1.6rem;
+    letter-spacing: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    opacity: .6;
+    transition: opacity .2s ease, background .2s ease, color .2s ease;
+}
+
+.web-game__fullscreen:hover,
+.web-game__fullscreen:focus-visible {
+    opacity: 1;
+    background: rgba(0, 0, 0, .85);
+    box-shadow: none;
+    color: #18bfef !important;
+}
+
+.web-game__fullscreen[hidden] {
+    display: none;
+}
+
+.web-game:fullscreen {
+    width: 100%;
+    height: 100%;
+    aspect-ratio: auto;
+    margin: 0;
+}
+
+.web-game:fullscreen canvas {
+    object-fit: contain;
+}
+
+/* Captioned clips */
+.clip {
+    margin: 0 0 1rem 0;
+}
+
+.clip video,
+.clip img {
+    display: block;
+    width: 100%;
+}
+
+.clip p {
+    margin: .4rem 0 0 0;
+    font-size: .8rem;
+    font-style: italic;
+    text-align: center;
+}
