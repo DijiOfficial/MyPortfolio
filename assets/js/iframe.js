@@ -22,13 +22,16 @@
 		}
 	}
 
-	fullscreenBtn.addEventListener('click', toggleFullscreen);
-
-	// Update button icon
-	document.addEventListener('fullscreenchange', () => 
+	if (fullscreenBtn)
 	{
-		fullscreenBtn.textContent = document.fullscreenElement ? '🡽' : '⛶';
-	});
+		fullscreenBtn.addEventListener('click', toggleFullscreen);
+
+		// Update button icon
+		document.addEventListener('fullscreenchange', () =>
+		{
+			fullscreenBtn.textContent = document.fullscreenElement ? '🡽' : '⛶';
+		});
+	}
 
 	function openModal(url) 
 	{
@@ -65,6 +68,15 @@
 	modal.querySelectorAll('[data-close-modal]').forEach(el => 
 	{
 		el.addEventListener('click', closeModal);
+	});
+
+	// Close button inside the project page
+	window.addEventListener('message', function (e)
+	{
+		if (e.origin === window.location.origin && e.data && e.data.type === 'closeProjectModal' && modal.classList.contains('is-open'))
+		{
+			closeModal();
+		}
 	});
 
 	// ESC key
