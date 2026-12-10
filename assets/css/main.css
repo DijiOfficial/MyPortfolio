@@ -4959,7 +4959,8 @@ body.modal-open {
     pointer-events: none;
 }
 
-.hover-video:hover .hover-video-content {
+.hover-video:hover .hover-video-content,
+.hover-video.is-previewing .hover-video-content {
     opacity: 1;
 }
 
@@ -5014,7 +5015,8 @@ body.modal-open {
 }
 
 
-.hover-video:hover .project-tags {
+.hover-video:hover .project-tags,
+.hover-video.is-previewing .project-tags {
     transform: translateX(0);
     opacity: 1;
 }
@@ -5052,7 +5054,8 @@ body.modal-open {
 }
 
 
-.hover-video:hover .project-tags span {
+.hover-video:hover .project-tags span,
+.hover-video.is-previewing .project-tags span {
     transform: translateX(0);
     opacity: 1;
 }
