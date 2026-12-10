@@ -1,0 +1,172 @@
+<!DOCTYPE HTML>
+<!--
+	Massively by HTML5 UP
+	html5up.net | @ajlkn
+	Free for personal and commercial use under the CCA 3.0 license (html5up.net/license)
+-->
+<html>
+	<head>
+		<title>Burgisser Dylan - Stealth AI with Unity Behavior Trees</title>
+		<meta name="description" content="A third-person stealth game in Unity 6 built around guard AI made with Unity's Behavior package: patrols, vision cones, a detection meter, chasing and searching.">
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
+		<link rel="stylesheet" href="../assets/css/mainFooter.css">
+		<link rel="stylesheet" href="../assets/css/main.css" />
+		<noscript><link rel="stylesheet" href="../assets/css/noscript.css" /></noscript>
+		<link rel="icon" type="image/x-icon" href="../favicon.ico" sizes="any">
+		<link rel="icon" type="image/png" href="../images/Site/favicon.png" sizes="64x64">
+		<link rel="apple-touch-icon" href="../images/Site/favicon.png">
+	</head>
+	<body class="is-preload">
+
+		<!-- Wrapper -->
+			<div id="wrapper">
+					<br>
+					<br>
+
+				<!-- Nav -->
+					<nav id="nav">
+						<ul class="links">
+							<li class="active"><a target="_self" href="StealthAI.html">Stealth AI</a></li>
+						</ul>
+						<ul class="icons">
+							<li><a rel="noopener noreferrer" target="_blank" href="https://www.linkedin.com/in/dylanburgisser/" class="icon brands fa-linkedin"><span class="label">LinkedIn</span></a></li>
+							<li><a rel="noopener noreferrer" target="_blank" href="https://github.com/DijiOfficial" class="icon brands fa-github"><span class="label">GitHub</span></a></li>
+							<li><a rel="noopener noreferrer" target="_blank" href="http://discordapp.com/users/236546764184879104" class="icon brands fa-discord"><span class="label">Discord</span></a></li>
+						</ul>
+					</nav>
+
+				<!-- Main -->
+					<div id="main">
+						<section class="post">
+							<div class="box">
+								<p><span class="image left"><img src="../images/StealthAI/StealthAI.jpg" alt="The assassin sneaking up behind a guard" /></span>A third-person stealth game made in <b>Unity 6</b> for the 3D Game Engine Development course during my Erasmus in Ireland. You play an assassin who has to take out three targets hidden in an industrial district, guarded by patrols that will raise the alarm if they spot you.<br><br>
+								The real goal of the project was the enemies. Unity had just released its <b>Behavior</b> package, a graph editor for behaviour trees, and I wanted to see how far I could push it. Every guard runs the same tree: patrol, notice the player, investigate, attack, search, and give up when the trail goes cold.<br>
+								</p>
+							</div>
+							<hr />
+							<h2>Video Demo</h2>
+								<div class="wrapper-video">
+									<video controls preload="metadata" poster="../images/StealthAI/StealthAI.jpg">
+										<source src="../images/StealthAI/StealthAI.mp4" type="video/mp4">
+										Your browser does not support the video tag.
+									</video>
+								</div>
+							<hr />
+							<header>
+								<h2>Skills and Tools</h2>
+								<div class="row">
+									<div class="col-6 col-12-small">
+										<ul>
+											<li>Unity 6</li>
+											<li>C#</li>
+											<li>Unity Behavior (behaviour trees)</li>
+											<li>NavMesh pathfinding</li>
+											<li>Animator state machines</li>
+										</ul>
+									</div>
+									<div class="col-6 col-12-small">
+										<ul>
+											<li>AI Perception</li>
+											<li>Game Design</li>
+											<li>Level Design</li>
+											<li>UI and Indicators</li>
+											<li>Documentation</li>
+										</ul>
+									</div>
+								</div>
+							</header>
+							<hr />
+
+							<h2>The behaviour tree</h2>
+							<span class="image fit"><img src="../images/StealthAI/BehaviorTree.png" alt="The guard behaviour tree in Unity's Behavior editor" /></span>
+							<p>The tree repeats forever as long as the guard is alive. Two branches run in parallel: one keeps <b>looking for the player</b>, the other decides <b>what the guard is doing</b> right now. The second branch tries its children in order and runs the first one whose flag is set:</p>
+							<ul>
+								<li><b>Patrol</b> while nothing is wrong, walking between waypoints and pausing at each one.</li>
+								<li><b>Attack</b> once the player has been found.</li>
+								<li><b>Detect</b> while the guard has seen something but isn't sure yet.</li>
+							</ul>
+							<p>The branches talk to each other only through the tree's blackboard: a handful of flags like <i>ShouldPatrol</i>, <i>SeesPlayer</i>, <i>DetectingPlayer</i> and <i>FoundPlayer</i>, plus the detection percentage. Unity's built-in nodes didn't cover what I needed, so the four actions that do the real work (searching, patrolling, detection and attacking) are custom nodes written in C#.</p>
+
+							<h3>Seeing the player</h3>
+							<p>Each guard has a vision cone of 90&deg; and 25 metres. If the player is inside it, a raycast from the guard's eyes checks there is nothing in the way. To keep it cheap with many guards, the checks run 20 times a second instead of every frame, and each guard starts at a different offset so they don't all check on the same frame. A gizmo in the editor draws the cone and turns the ray red when the line of sight is blocked, which made tuning the guards a lot easier.</p>
+
+							<h3>The detection meter</h3>
+							<p>Being seen doesn't mean being caught. While the player is in sight, a meter fills over about five seconds and the guard turns to face them. Past half, the guard walks over to where it last saw the player. If the meter fills, the guard is alerted, plays a callout and switches to attack. If the player breaks line of sight, the meter drains and the guard goes back to its patrol. The meter is shown above each guard and at the edge of the screen, so the player always knows who is about to spot them.</p>
+							<div class="clip"><video autoplay muted loop playsinline><source src="../images/StealthAI/Detection.mp4" type="video/mp4"></video><p>The tree live in the editor: the detection branch takes over as the meter fills above the guard</p></div>
+
+							<h3>Attacking and searching</h3>
+							<p>An alerted guard draws a rifle and fires at the player with some random spread, so a moving target can survive a few shots. If the player gets away, the guard runs to their last known position, then stands there sweeping left and right to look for them. After 20 seconds without finding anyone, it puts the rifle away and goes back to patrolling.</p>
+							<div class="clip"><video autoplay muted loop playsinline><source src="../images/StealthAI/Search.mp4" type="video/mp4"></video><p>Hiding after being spotted: the attack branch keeps running while the guard shoots and looks for me (2x speed)</p></div>
+
+							<div class="row gtr-50">
+								<div class="col-6 col-12-small clip"><video autoplay muted loop playsinline><source src="../images/StealthAI/StealthKill.mp4" type="video/mp4"></video><p>Taking a guard out from behind</p></div>
+								<div class="col-6 col-12-small clip"><video autoplay muted loop playsinline><source src="../images/StealthAI/Caught.mp4" type="video/mp4"></video><p>Walking into a guard's line of sight</p></div>
+								<div class="col-6 col-12-small clip"><video autoplay muted loop playsinline><source src="../images/StealthAI/Kunai.mp4" type="video/mp4"></video><p>Locking on and throwing a homing kunai</p></div>
+							</div>
+							<hr />
+
+							<h2>The rest of the game</h2>
+							<span class="image right"><img src="../images/StealthAI/Map.jpg" alt="Top-down view of the level" /></span>
+							<p>Around the AI I built a small but complete stealth loop. The level is an industrial district with several routes, on the ground and over the rooftops. Your three targets are marked on screen with their distance at all times, and the game ends when all three are down or when the guards get you.</p>
+							<ul>
+								<li><b>Stealth kills</b>: get close behind a guard and stab them; a prompt shows when someone is in range.</li>
+								<li><b>Homing kunai</b>: lock on to a guard and throw a knife that predicts their movement and curves into them.</li>
+								<li><b>Crouching</b> to sneak around.</li>
+								<li><b>No fighting back</b>: you can only attack while undetected. Once a guard has found you, the only way out is to break line of sight.</li>
+								<li><b>Parkour</b>: vaulting and climbing come from the free Dynamic Parkour System asset, which I hooked into my player controller.</li>
+								<li><b>Feedback</b>: random death animations, guard callouts when they spot or lose you, and a game over and victory screen.</li>
+							</ul>
+							<hr />
+
+							<h2>What I took from it</h2>
+							<p>Coming from writing my own engines in C++, a graph editor for AI was a new way of working. Seeing the tree run live, with the active node lit up, made debugging much faster than reading logs, and the blackboard keeps each guard's state in one visible place. The flip side is that a tree only stays readable if the nodes are coarse. Most of my logic ended up inside the custom C# actions rather than in the graph, and with more time I would split them into smaller, reusable nodes, and add hearing so that noise can alert guards too.</p>
+
+							<ul class="actions fit">
+								<li><a rel="noopener noreferrer" target="_blank" href="https://github.com/DijiOfficial/UnityAIBehaviourTreeStealthGame" class="button primary fit icon brands fa-github">GitHub Page</a></li>
+							</ul>
+							<hr />
+						</section>
+					</div>
+
+				<!-- New Footer -->
+				<div id="footer">
+					<div class="container">
+						<hr />
+						<div class="row">
+							<div class="col-12">
+								<!-- Contact -->
+								<section class="contact">
+									<header>
+										<h3>Want to contact me or see more?</h3>
+									</header>
+									<p>See below how to reach me. And check out other projects on my GitHub as well as my LinkedIn Profile</p>
+									<ul class="icons2">
+										<li><a rel="noopener noreferrer" target="_blank" href="https://www.linkedin.com/in/dylanburgisser/" class="icon brands fa-linkedin"><span class="label">LinkedIn</span></a></li>
+										<li><a rel="noopener noreferrer" target="_blank" href="https://github.com/DijiOfficial" class="icon brands fa-github"><span class="label">GitHub</span></a></li>
+										<li><a rel="noopener noreferrer" target="_blank" href="http://discordapp.com/users/236546764184879104" class="icon brands fa-discord"><span class="label">Discord</span></a></li>
+										<li><a href="mailto:dylan.burgisser@hotmail.com" class="icon fa-solid fa-envelope"><span class="label">Send Email</span></a></li>
+									</ul>
+								</section>
+							</div>
+						</div>
+					</div>
+				</div>
+				<!-- Copyright -->
+				<div id="copyright">
+					<ul><li>&copy; Untitled</li><li>Original Design: <a rel="noopener noreferrer" target="_blank" href="https://html5up.net">HTML5 UP</a></li></ul>
+				</div>
+			</div>
+
+		<!-- Scripts -->
+			<script src="../assets/js/jquery.min.js"></script>
+			<script src="../assets/js/jquery.scrollex.min.js"></script>
+			<script src="../assets/js/jquery.scrolly.min.js"></script>
+			<script src="../assets/js/browser.min.js"></script>
+			<script src="../assets/js/breakpoints.min.js"></script>
+			<script src="../assets/js/util.js"></script>
+			<script src="../assets/js/main.js"></script>
+			<script src="../assets/js/backnav.js"></script>
+
+	</body>
+</html>
