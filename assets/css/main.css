@@ -2572,7 +2572,12 @@ input, select, textarea {
 		}
 
 		.icon > .label {
-			display: none;
+			position: absolute;
+			width: 1px;
+			height: 1px;
+			overflow: hidden;
+			clip: rect(0 0 0 0);
+			white-space: nowrap;
 		}
 
 		.icon:before {
@@ -3763,7 +3768,7 @@ input, select, textarea {
 
 /* Main */
 
-	#main {
+	:is(#main, #mentions) {
 		background-color: #ffffff;
 		position: relative;
 		margin: 0 auto;
@@ -3772,41 +3777,41 @@ input, select, textarea {
 		z-index: 2;
 	}
 
-		#main > * {
+		:is(#main, #mentions) > * {
 			padding: 4rem 4rem 2rem 4rem ;
 			border-top: solid 2px #eeeeee;
 			margin: 0;
 		}
 
-			#main > *:first-child {
+			:is(#main, #mentions) > *:first-child {
 				border-top: 0;
 			}
 
-		/* #main > footer {
+		/* :is(#main, #mentions) > footer {
 			text-align: center;
 		} */
 
-		#main > .post {
+		:is(#main, #mentions) > .post {
 			padding: 8rem 8rem 6rem 8rem ;
 		}
 
-			#main > .post header.major > .date {
+			:is(#main, #mentions) > .post header.major > .date {
 				margin-top: -2rem;
 			}
 
-			#main > .post header.major > h1, #main > .post header.major h2 {
+			:is(#main, #mentions) > .post header.major > h1, :is(#main, #mentions) > .post header.major h2 {
 				font-size: 4rem;
 				line-height: 1.1;
 				margin: 0 0 2rem 0;
 			}
 
-			#main > .post.featured {
+			:is(#main, #mentions) > .post.featured {
 				text-align: center;
 			}
 
 			@media screen and (max-width: 1280px) {
 
-				#main > .post {
+				:is(#main, #mentions) > .post {
 					padding: 6rem 4rem 4rem 4rem ;
 				}
 
@@ -3814,16 +3819,16 @@ input, select, textarea {
 
 			@media screen and (max-width: 736px) {
 
-				#main > .post {
+				:is(#main, #mentions) > .post {
 					padding: 4rem 2rem 2rem 2rem ;
 				}
 
-					#main > .post header.major > .date {
+					:is(#main, #mentions) > .post header.major > .date {
 						margin-top: -1rem;
 						margin-bottom: 2rem;
 					}
 
-					#main > .post header.major > h1, #main > .post header.major h2 {
+					:is(#main, #mentions) > .post header.major > h1, :is(#main, #mentions) > .post header.major h2 {
 						font-size: 2.5rem;
 						line-height: 1.2;
 						margin: 0 0 1.5rem 0;
@@ -3831,7 +3836,7 @@ input, select, textarea {
 
 			}
 
-		#main > .posts {
+		:is(#main, #mentions) > .posts {
 			display: -moz-flex;
 			display: -webkit-flex;
 			display: -ms-flex;
@@ -3849,7 +3854,7 @@ input, select, textarea {
 			padding: 0;
 		}
 
-			#main > .posts > * {
+			:is(#main, #mentions) > .posts > * {
 				-moz-flex-shrink: 1;
 				-webkit-flex-shrink: 1;
 				-ms-flex-shrink: 1;
@@ -3860,16 +3865,16 @@ input, select, textarea {
 				flex-grow: 0;
 			}
 
-			#main > .posts > * {
+			:is(#main, #mentions) > .posts > * {
 				width: 50%;
 			}
 
-			#main > .posts > * {
+			:is(#main, #mentions) > .posts > * {
 				padding: 4rem;
 				width: 50%;
 			}
 
-			#main > .posts > article {
+			:is(#main, #mentions) > .posts > article {
 				border-color: #eeeeee;
 				border-left-width: 2px;
 				border-style: solid;
@@ -3877,25 +3882,25 @@ input, select, textarea {
 				text-align: center;
 			}
 
-				#main > .posts > article > :last-child {
+				:is(#main, #mentions) > .posts > article > :last-child {
 					margin-bottom: 0;
 				}
 
-				#main > .posts > article:nth-child(2n - 1) {
+				:is(#main, #mentions) > .posts > article:nth-child(2n - 1) {
 					border-left-width: 0;
 				}
 
-				#main > .posts > article:nth-child(-n + 2) {
+				:is(#main, #mentions) > .posts > article:nth-child(-n + 2) {
 					border-top-width: 0;
 				}
 
 			@media screen and (max-width: 980px) {
 
-				#main > .posts > * {
+				:is(#main, #mentions) > .posts > * {
 					width: 50%;
 				}
 
-				#main > .posts > * {
+				:is(#main, #mentions) > .posts > * {
 					padding: 2.5rem;
 					width: 50%;
 				}
@@ -3904,32 +3909,32 @@ input, select, textarea {
 
 			@media screen and (max-width: 736px) {
 
-				#main > .posts > * {
+				:is(#main, #mentions) > .posts > * {
 					width: 100%;
 				}
 
-				#main > .posts > * {
+				:is(#main, #mentions) > .posts > * {
 					padding: 2rem;
 					width: 100%;
 				}
 
-				#main > .posts > article:nth-child(2n - 1) {
+				:is(#main, #mentions) > .posts > article:nth-child(2n - 1) {
 					border-left-width: 2px;
 				}
 
-				#main > .posts > article:nth-child(-n + 2) {
+				:is(#main, #mentions) > .posts > article:nth-child(-n + 2) {
 					border-top-width: 2px;
 				}
 
-				#main > .posts > article:nth-child(n) {
+				:is(#main, #mentions) > .posts > article:nth-child(n) {
 					border-left-width: 0;
 				}
 
-				#main > .posts > article:nth-child(-n + 1) {
+				:is(#main, #mentions) > .posts > article:nth-child(-n + 1) {
 					border-top-width: 0;
 				}
 
-				#main > .posts > article .image {
+				:is(#main, #mentions) > .posts > article .image {
 					max-width: 25rem;
 					margin-left: auto;
 					margin-right: auto;
@@ -3939,7 +3944,7 @@ input, select, textarea {
 
 		@media screen and (max-width: 736px) {
 
-			#main > * {
+			:is(#main, #mentions) > * {
 				padding: 2rem 2rem 0.1rem 2rem ;
 			}
 
@@ -3947,7 +3952,7 @@ input, select, textarea {
 
 		@media screen and (max-width: 480px) {
 
-			#main {
+			:is(#main, #mentions) {
 				width: 100%;
 			}
 
