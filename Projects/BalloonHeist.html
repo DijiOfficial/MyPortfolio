@@ -1,0 +1,185 @@
+<!DOCTYPE HTML>
+<!--
+	Massively by HTML5 UP
+	html5up.net | @ajlkn
+	Free for personal and commercial use under the CCA 3.0 license (html5up.net/license)
+-->
+<html>
+	<head>
+		<title>Burgisser Dylan - Balloon Heist</title>
+		<meta name="description" content="Balloon Heist, a top-down party kart game for 2 to 12 players on one shared screen, made in Unity 6 as a prototype game mode for BattleKart.">
+		<meta property="og:type" content="website" />
+		<meta property="og:site_name" content="Burgisser Dylan - Game Developer Portfolio" />
+		<meta property="og:title" content="Burgisser Dylan - Balloon Heist" />
+		<meta property="og:description" content="Balloon Heist, a top-down party kart game for 2 to 12 players on one shared screen, made in Unity 6 as a prototype game mode for BattleKart." />
+		<meta property="og:url" content="https://dijiofficial.github.io/MyPortfolio/Projects/BalloonHeist.html" />
+		<meta property="og:image" content="https://dijiofficial.github.io/MyPortfolio/images/Share/BalloonHeist.jpg" />
+		<meta property="og:image:width" content="1200" />
+		<meta property="og:image:height" content="630" />
+		<meta name="twitter:card" content="summary_large_image" />
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<link rel="stylesheet" href="../assets/css/mainFooter.css">
+		<link rel="stylesheet" href="../assets/css/main.css" />
+		<noscript><link rel="stylesheet" href="../assets/css/noscript.css" /></noscript>
+		<link rel="icon" type="image/x-icon" href="../favicon.ico" sizes="any">
+		<link rel="icon" type="image/png" href="../images/Site/favicon.png" sizes="64x64">
+		<link rel="apple-touch-icon" href="../images/Site/favicon.png">
+	</head>
+	<body class="is-preload">
+
+		<!-- Wrapper -->
+			<div id="wrapper">
+					<br>
+					<br>
+
+				<!-- Nav -->
+					<nav id="nav">
+						<ul class="links">
+							<li class="active"><a target="_self" href="BalloonHeist.html">Balloon Heist</a></li>
+						</ul>
+						<ul class="icons">
+							<li><a rel="noopener noreferrer" target="_blank" href="https://www.linkedin.com/in/dylanburgisser/" class="icon brands fa-linkedin"><span class="label">LinkedIn</span></a></li>
+							<li><a rel="noopener noreferrer" target="_blank" href="https://github.com/DijiOfficial" class="icon brands fa-github"><span class="label">GitHub</span></a></li>
+							<li><a rel="noopener noreferrer" target="_blank" href="http://discordapp.com/users/236546764184879104" class="icon brands fa-discord"><span class="label">Discord</span></a></li>
+						</ul>
+					</nav>
+
+				<!-- Main -->
+					<div id="main">
+						<section class="post">
+							<div class="box">
+								<p><span class="image left"><img src="../images/BalloonHeist/BalloonHeist.jpg" alt="The Balloon Heist arena on the join screen" /></span>A top-down party kart game for <b>2 to 12 players</b> on one shared screen, made in <b>Unity 6</b> as a prototype game mode for <b>BattleKart</b>. Every kart trails balloons. Tail another kart to steal theirs, keep your own, and finish with the most.<br><br>
+								No bumping needed: stealing happens by <b>position</b>, not contact. The whole game fits in one sentence: <i>"Get behind someone to steal their balloons."</i></p>
+							</div>
+							<hr />
+							<h2>Video Demo</h2>
+								<div class="wrapper-video">
+									<video controls preload="metadata" poster="../images/BalloonHeist/BalloonHeist.jpg">
+										<source src="../images/BalloonHeist/BalloonHeist.mp4" type="video/mp4">
+										Your browser does not support the video tag.
+									</video>
+								</div>
+							<hr />
+							<header>
+								<h2>Skills and Tools</h2>
+								<div class="row">
+									<div class="col-6 col-12-small">
+										<ul>
+											<li>Unity 6</li>
+											<li>C#</li>
+											<li>Local multiplayer (up to 12 players)</li>
+											<li>Unity Input System</li>
+											<li>Vehicle physics</li>
+										</ul>
+									</div>
+									<div class="col-6 col-12-small">
+										<ul>
+											<li>Game Design</li>
+											<li>Level Design</li>
+											<li>Gameplay Systems</li>
+											<li>Prototyping</li>
+											<li>Documentation</li>
+										</ul>
+									</div>
+								</div>
+							</header>
+							<hr />
+
+							<h2>Designing for real karts</h2>
+							<p>BattleKart is real karts driving on a floor projected from the ceiling: a group of friends, one big arena and about 15 minutes per game. I wanted a mode that is short, compact and easy to get into and out of, so I started from interactions between players. Your balloons are your hearts, and you take them from other players. From there I set myself a few rules:</p>
+							<ul>
+								<li><b>Nobody sits out.</b> Customers pay for the whole session, so there's no elimination. You always have a way to keep playing and win.</li>
+								<li><b>No bumping to score.</b> With real karts, a game that rewards ramming is a game that rewards crashing.</li>
+								<li><b>Readable at a glance, at speed.</b> Your score literally trails behind your kart, so anyone can see who's winning.</li>
+								<li><b>Other players are the only way to score.</b> Collect-and-bank ideas make players ignore each other, and a stray pickup can cause crashes.</li>
+							</ul>
+							<p>It also fills a gap: BattleKart already has racing, territory, snake, football, pool, co-op against AI and a bounty hunt, but no free-for-all "steal and keep" mode.</p>
+							<hr />
+
+							<h2>How it plays</h2>
+							<p>Everyone starts with <b>3 balloons</b> floating behind their kart. Keep your nose inside the cone behind another kart and a ring fills up; when it's full, one balloon flies over to you. A match lasts <b>3 minutes</b> and the player with the most balloons wins, with sudden death if several are tied.</p>
+							<ul>
+								<li><b>Invulnerability:</b> after losing a balloon you're safe for 5 seconds, so nobody can drain you in one go.</li>
+								<li><b>Weight:</b> every balloon above 3 makes you a bit slower, every balloon below 3 a bit faster. The leader is easier to catch and nobody is ever out.</li>
+								<li><b>The crown</b> floats over whoever is leading, so everyone knows who to hunt.</li>
+								<li><b>Drop-in:</b> press any button to join, and drive around while others join.</li>
+							</ul>
+							<div class="clip"><video autoplay muted loop playsinline><source src="../images/BalloonHeist/Gameplay.mp4" type="video/mp4"></video><p>The opening seconds of a 4-player match: everyone goes for the same balloons</p></div>
+
+							<h3>Items</h3>
+							<p>Pickup spots respawn after a few seconds and give a random item. You can hold one at a time, and a label above the kart shows what it is.</p>
+							<ul>
+								<li><b>Boost:</b> a short burst of speed to escape or close the gap.</li>
+								<li><b>Grapple:</b> steal one balloon from a kart in front of you, from any angle. A reticle shows the target first.</li>
+								<li><b>Bomb:</b> you set it off yourself. Everyone in the red ring loses power for 2.5 seconds.</li>
+								<li><b>Ghost:</b> drive through the arena's inner walls for 5 seconds.</li>
+							</ul>
+
+							<h3>The arena</h3>
+							<p>The map is deliberately asymmetric so every area plays differently: pressure plates that raise a wall behind you to cut off a chaser, a wall that sinks to open a shortcut, a revolving door, boost pads, a looping bottom circuit for chases, and rounded corners so karts don't get stuck. Watching BattleKart's racing modes, I noticed players slow down when driving onto the projected walls, so I used walls as a core part of the layout.</p>
+							<hr />
+
+							<h2>What I kept, and what I dropped</h2>
+							<p>My first pitch was to bump someone from behind to steal a balloon. Building the prototype changed that to <b>tailing</b>, and most of the tuning came from the same question: what works with real karts?</p>
+							<ul>
+								<li><b>A long, narrow tail cone.</b> A wide zone made steals feel random; a narrow one makes it a tailing game.</li>
+								<li><b>A short 0.4 s fill timer</b> stops accidental steals when karts are bunched together.</li>
+								<li><b>Weight instead of elimination</b> gives a visible catch-up mechanic and the core tension: keep your lead, or stay light?</li>
+								<li><b>Same rules from 2 to 12 players.</b> The arena just gets busier; nothing needs re-tuning.</li>
+							</ul>
+							<p>I dropped a ghost mode at 0 balloons (real karts stay solid, so a "ghost" can still crash into people), dropping balloons on the floor (everyone rushes the same spot), anything that changes steal range, and traps behind karts (visual clutter with 12 players). A dart projectile became the Grapple, which reads better and shows its target before the shot.</p>
+							<hr />
+
+							<h2>Where it could go</h2>
+							<span class="image right"><img src="../images/BalloonHeist/Win.jpg" alt="The win screen: the leader's kart wearing the crown" /></span>
+							<p>The core rule stays the same and everything else is a dial: more maps built from the existing pieces, a team mode where the score is the team's total, settings for match length, starting balloons and steal time, new pickups, and other win conditions like holding half of all balloons for 10 seconds.</p>
+
+							<ul class="actions fit">
+								<li><a rel="noopener noreferrer" target="_blank" href="https://github.com/DijiOfficial/TopDownKartMinigame" class="button primary fit icon brands fa-github">GitHub Page</a></li>
+							</ul>
+							<hr />
+						</section>
+					</div>
+
+				<!-- New Footer -->
+				<div id="footer">
+					<div class="container">
+						<hr />
+						<div class="row">
+							<div class="col-12">
+								<!-- Contact -->
+								<section class="contact">
+									<header>
+										<h3>Want to contact me or see more?</h3>
+									</header>
+									<p>See below how to reach me. And check out other projects on my GitHub as well as my LinkedIn Profile</p>
+									<ul class="icons2">
+										<li><a rel="noopener noreferrer" target="_blank" href="https://www.linkedin.com/in/dylanburgisser/" class="icon brands fa-linkedin"><span class="label">LinkedIn</span></a></li>
+										<li><a rel="noopener noreferrer" target="_blank" href="https://github.com/DijiOfficial" class="icon brands fa-github"><span class="label">GitHub</span></a></li>
+										<li><a rel="noopener noreferrer" target="_blank" href="http://discordapp.com/users/236546764184879104" class="icon brands fa-discord"><span class="label">Discord</span></a></li>
+										<li><a href="mailto:dylan.burgisser@hotmail.com" class="icon fa-solid fa-envelope"><span class="label">Send Email</span></a></li>
+									</ul>
+								</section>
+							</div>
+						</div>
+					</div>
+				</div>
+				<!-- Copyright -->
+				<div id="copyright">
+					<ul><li>&copy; Untitled</li><li>Original Design: <a rel="noopener noreferrer" target="_blank" href="https://html5up.net">HTML5 UP</a></li></ul>
+				</div>
+			</div>
+
+		<!-- Scripts -->
+			<script src="../assets/js/jquery.min.js"></script>
+			<script src="../assets/js/jquery.scrollex.min.js"></script>
+			<script src="../assets/js/jquery.scrolly.min.js"></script>
+			<script src="../assets/js/browser.min.js"></script>
+			<script src="../assets/js/breakpoints.min.js"></script>
+			<script src="../assets/js/util.js"></script>
+			<script src="../assets/js/main.js"></script>
+			<script src="../assets/js/backnav.js"></script>
+
+	</body>
+</html>

@@ -1,0 +1,150 @@
+<!DOCTYPE HTML>
+<!--
+	Massively by HTML5 UP
+	html5up.net | @ajlkn
+	Free for personal and commercial use under the CCA 3.0 license (html5up.net/license)
+-->
+<html>
+	<head>
+		<title>Burgisser Dylan - Pinball with Bullet Physics</title>
+		<meta name="description" content="A 3D pinball game in C++ built on the Bullet Physics engine, with motor-driven flippers, bumpers, collision groups, scoring and sound, rendered with OpenGL.">
+		<meta property="og:type" content="website" />
+		<meta property="og:site_name" content="Burgisser Dylan - Game Developer Portfolio" />
+		<meta property="og:title" content="Burgisser Dylan - Pinball with Bullet Physics" />
+		<meta property="og:description" content="A 3D pinball game in C++ built on the Bullet Physics engine, with motor-driven flippers, bumpers, collision groups, scoring and sound, rendered with OpenGL." />
+		<meta property="og:url" content="https://dijiofficial.github.io/MyPortfolio/Projects/Pinball.html" />
+		<meta property="og:image" content="https://dijiofficial.github.io/MyPortfolio/images/Share/Pinball.jpg" />
+		<meta property="og:image:width" content="1200" />
+		<meta property="og:image:height" content="630" />
+		<meta name="twitter:card" content="summary_large_image" />
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<link rel="stylesheet" href="../assets/css/mainFooter.css">
+		<link rel="stylesheet" href="../assets/css/main.css" />
+		<noscript><link rel="stylesheet" href="../assets/css/noscript.css" /></noscript>
+		<link rel="icon" type="image/x-icon" href="../favicon.ico" sizes="any">
+		<link rel="icon" type="image/png" href="../images/Site/favicon.png" sizes="64x64">
+		<link rel="apple-touch-icon" href="../images/Site/favicon.png">
+	</head>
+	<body class="is-preload">
+
+		<!-- Wrapper -->
+			<div id="wrapper">
+					<br>
+					<br>
+
+				<!-- Nav -->
+					<nav id="nav">
+						<ul class="links">
+							<li class="active"><a target="_self" href="Pinball.html">Pinball</a></li>
+						</ul>
+						<ul class="icons">
+							<li><a rel="noopener noreferrer" target="_blank" href="https://www.linkedin.com/in/dylanburgisser/" class="icon brands fa-linkedin"><span class="label">LinkedIn</span></a></li>
+							<li><a rel="noopener noreferrer" target="_blank" href="https://github.com/DijiOfficial" class="icon brands fa-github"><span class="label">GitHub</span></a></li>
+							<li><a rel="noopener noreferrer" target="_blank" href="http://discordapp.com/users/236546764184879104" class="icon brands fa-discord"><span class="label">Discord</span></a></li>
+						</ul>
+					</nav>
+
+				<!-- Main -->
+					<div id="main">
+						<section class="post">
+							<div class="box">
+								<p><span class="image left"><img src="../images/Pinball/Pinball.jpg" alt="The pinball table with the ball near the flippers" /></span>A small 3D pinball game made for the Game Physics course during my Erasmus in Ireland. It is written in <b>C++</b> on top of the <b>Bullet Physics</b> engine, with <b>OpenGL</b> rendering and <b>SDL_mixer</b> for sound.<br><br>
+								The ball, the flippers, the bumpers and the table are all real rigid bodies, so everything the ball does comes from the physics simulation. You get three balls, a score, a nudge to rescue the ball, and a game-over screen.</p>
+							</div>
+							<hr />
+							<h2>Video Demo</h2>
+								<div class="wrapper-video">
+									<video controls preload="metadata" poster="../images/Pinball/Pinball.jpg">
+										<source src="../images/Pinball/Pinball.mp4" type="video/mp4">
+										Your browser does not support the video tag.
+									</video>
+								</div>
+							<hr />
+							<header>
+								<h2>Skills and Tools</h2>
+								<div class="row">
+									<div class="col-6 col-12-small">
+										<ul>
+											<li>C++</li>
+											<li>Bullet Physics</li>
+											<li>OpenGL / FreeGLUT</li>
+											<li>SDL_mixer</li>
+										</ul>
+									</div>
+									<div class="col-6 col-12-small">
+										<ul>
+											<li>Rigid body physics</li>
+											<li>Constraints and motors</li>
+											<li>Collision filtering and callbacks</li>
+											<li>Game state and UI</li>
+										</ul>
+									</div>
+								</div>
+							</header>
+							<hr />
+
+							<h2>How it works</h2>
+							<p>The whole game lives in one class built on Bullet's OpenGL demo framework. The table is made of static walls, bumpers and funnels; the ball is a dynamic sphere; and a death zone below the table catches the ball when you miss it. Losing a ball takes a life and respawns it, and after the third one the scene is torn down and rebuilt to start a new game.</p>
+
+							<h3>Flippers driven by motors</h3>
+							<p>The flippers are not animated: each one is a rigid body held by a <b>6-DOF constraint</b> and turned by a motor. Pressing a key sets a target angle, and every frame a <b>proportional-derivative controller</b> applies torque to reach it, capped at a maximum so the flippers stay believable. That gives them a crisp snap up and lets them hold their position while the key is held. Continuous collision detection is turned on so a fast ball can't pass through a flipper.</p>
+
+							<h3>Collisions</h3>
+							<ul>
+								<li><b>Collision groups:</b> the table, the ball, the flippers and the funnel each have their own bit-mask group, so the flippers don't collide with the blocks around them while the ball still hits everything.</li>
+								<li><b>Bumpers</b> detect the ball and push it away with an outward impulse.</li>
+								<li><b>Sound</b> comes from collision callbacks: flipper clicks, bumps, thumps and the game-over sound, over looping music.</li>
+							</ul>
+
+							<h3>On screen</h3>
+							<p>The score and controls are drawn over the table, a bar shows when the nudge is ready again, and a game-over screen shows the final score.</p>
+							<hr />
+
+							<h2>What I took from it</h2>
+							<p>Bullet is powerful but low level. You manage shapes, motion states, constraints and memory yourself, and documentation for this version was hard to find. Looking back, the code relies on raw pointers everywhere, which makes ownership fragile, and it runs a contact test per pad and per ball every frame where collision events would be a better fit. It was a great way to learn how a physics engine works under the hood, and it made me appreciate the higher-level tools in Unity and Unreal.</p>
+							<hr />
+						</section>
+					</div>
+
+				<!-- New Footer -->
+				<div id="footer">
+					<div class="container">
+						<hr />
+						<div class="row">
+							<div class="col-12">
+								<!-- Contact -->
+								<section class="contact">
+									<header>
+										<h3>Want to contact me or see more?</h3>
+									</header>
+									<p>See below how to reach me. And check out other projects on my GitHub as well as my LinkedIn Profile</p>
+									<ul class="icons2">
+										<li><a rel="noopener noreferrer" target="_blank" href="https://www.linkedin.com/in/dylanburgisser/" class="icon brands fa-linkedin"><span class="label">LinkedIn</span></a></li>
+										<li><a rel="noopener noreferrer" target="_blank" href="https://github.com/DijiOfficial" class="icon brands fa-github"><span class="label">GitHub</span></a></li>
+										<li><a rel="noopener noreferrer" target="_blank" href="http://discordapp.com/users/236546764184879104" class="icon brands fa-discord"><span class="label">Discord</span></a></li>
+										<li><a href="mailto:dylan.burgisser@hotmail.com" class="icon fa-solid fa-envelope"><span class="label">Send Email</span></a></li>
+									</ul>
+								</section>
+							</div>
+						</div>
+					</div>
+				</div>
+				<!-- Copyright -->
+				<div id="copyright">
+					<ul><li>&copy; Untitled</li><li>Original Design: <a rel="noopener noreferrer" target="_blank" href="https://html5up.net">HTML5 UP</a></li></ul>
+				</div>
+			</div>
+
+		<!-- Scripts -->
+			<script src="../assets/js/jquery.min.js"></script>
+			<script src="../assets/js/jquery.scrollex.min.js"></script>
+			<script src="../assets/js/jquery.scrolly.min.js"></script>
+			<script src="../assets/js/browser.min.js"></script>
+			<script src="../assets/js/breakpoints.min.js"></script>
+			<script src="../assets/js/util.js"></script>
+			<script src="../assets/js/main.js"></script>
+			<script src="../assets/js/backnav.js"></script>
+
+	</body>
+</html>
