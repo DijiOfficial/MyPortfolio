@@ -51,7 +51,7 @@
 						<section class="post">
 							<h1 class="visually-hidden">Stealth AI with Unity Behavior Trees</h1>
 							<div class="box">
-								<p><span class="image left"><img src="../images/StealthAI/StealthAI.jpg" alt="The assassin sneaking up behind a guard" /></span>A third-person stealth game made in <b>Unity 6</b> for the 3D Game Engine Development course during my Erasmus in Ireland. You play an assassin who has to take out three targets hidden in an industrial district, guarded by patrols that will raise the alarm if they spot you.<br><br>
+								<p><span class="image left"><img width="1600" height="900" src="../images/StealthAI/StealthAI.jpg" alt="The assassin sneaking up behind a guard" /></span>A third-person stealth game made in <b>Unity 6</b> for the 3D Game Engine Development course during my Erasmus in Ireland. You play an assassin who has to take out three targets hidden in an industrial district, guarded by patrols that will raise the alarm if they spot you.<br><br>
 								The real goal of the project was the enemies. Unity had just released its <b>Behavior</b> package, a graph editor for behaviour trees, and I wanted to see how far I could push it. Every guard runs the same tree: patrol, notice the player, investigate, attack, search, and give up when the trail goes cold.<br>
 								</p>
 							</div>
@@ -90,7 +90,7 @@
 							<hr />
 
 							<h2>The behaviour tree</h2>
-							<span class="image fit"><img src="../images/StealthAI/BehaviorTree.png" alt="The guard behaviour tree in Unity's Behavior editor" /></span>
+							<span class="image fit"><img loading="lazy" decoding="async" width="1215" height="541" src="../images/StealthAI/BehaviorTree.png" alt="The guard behaviour tree in Unity's Behavior editor" /></span>
 							<p>The tree repeats forever as long as the guard is alive. Two branches run in parallel: one keeps <b>looking for the player</b>, the other decides <b>what the guard is doing</b> right now. The second branch tries its children in order and runs the first one whose flag is set:</p>
 							<ul>
 								<li><b>Patrol</b> while nothing is wrong, walking between waypoints and pausing at each one.</li>
@@ -104,21 +104,21 @@
 
 							<h3>The detection meter</h3>
 							<p>Being seen doesn't mean being caught. While the player is in sight, a meter fills over about five seconds and the guard turns to face them. Past half, the guard walks over to where it last saw the player. If the meter fills, the guard is alerted, plays a callout and switches to attack. If the player breaks line of sight, the meter drains and the guard goes back to its patrol. The meter is shown above each guard and at the edge of the screen, so the player always knows who is about to spot them.</p>
-							<div class="clip"><video autoplay muted loop playsinline><source src="../images/StealthAI/Detection.mp4" type="video/mp4"></video><p>The tree live in the editor: the detection branch takes over as the meter fills above the guard</p></div>
+							<div class="clip"><video width="1600" height="556" data-autoplay preload="none" muted loop playsinline><source src="../images/StealthAI/Detection.mp4" type="video/mp4"></video><p>The tree live in the editor: the detection branch takes over as the meter fills above the guard</p></div>
 
 							<h3>Attacking and searching</h3>
 							<p>An alerted guard draws a rifle and fires at the player with some random spread, so a moving target can survive a few shots. If the player gets away, the guard runs to their last known position, then stands there sweeping left and right to look for them. After 20 seconds without finding anyone, it puts the rifle away and goes back to patrolling.</p>
-							<div class="clip"><video autoplay muted loop playsinline><source src="../images/StealthAI/Search.mp4" type="video/mp4"></video><p>Hiding after being spotted: the attack branch keeps running while the guard shoots and looks for me (2x speed)</p></div>
+							<div class="clip"><video width="1600" height="556" data-autoplay preload="none" muted loop playsinline><source src="../images/StealthAI/Search.mp4" type="video/mp4"></video><p>Hiding after being spotted: the attack branch keeps running while the guard shoots and looks for me (2x speed)</p></div>
 
 							<div class="row gtr-50">
-								<div class="col-6 col-12-small clip"><video autoplay muted loop playsinline><source src="../images/StealthAI/StealthKill.mp4" type="video/mp4"></video><p>Taking a guard out from behind</p></div>
-								<div class="col-6 col-12-small clip"><video autoplay muted loop playsinline><source src="../images/StealthAI/Caught.mp4" type="video/mp4"></video><p>Walking into a guard's line of sight</p></div>
-								<div class="col-6 col-12-small clip"><video autoplay muted loop playsinline><source src="../images/StealthAI/Kunai.mp4" type="video/mp4"></video><p>Locking on and throwing a homing kunai</p></div>
+								<div class="col-6 col-12-small clip"><video width="1280" height="720" data-autoplay preload="none" muted loop playsinline><source src="../images/StealthAI/StealthKill.mp4" type="video/mp4"></video><p>Taking a guard out from behind</p></div>
+								<div class="col-6 col-12-small clip"><video width="1280" height="720" data-autoplay preload="none" muted loop playsinline><source src="../images/StealthAI/Caught.mp4" type="video/mp4"></video><p>Walking into a guard's line of sight</p></div>
+								<div class="col-6 col-12-small clip"><video width="1600" height="556" data-autoplay preload="none" muted loop playsinline><source src="../images/StealthAI/Kunai.mp4" type="video/mp4"></video><p>Locking on and throwing a homing kunai</p></div>
 							</div>
 							<hr />
 
 							<h2>The rest of the game</h2>
-							<span class="image right"><img src="../images/StealthAI/Map.jpg" alt="Top-down view of the level" /></span>
+							<span class="image right"><img loading="lazy" decoding="async" width="730" height="613" src="../images/StealthAI/Map.jpg" alt="Top-down view of the level" /></span>
 							<p>Around the AI I built a small but complete stealth loop. The level is an industrial district with several routes, on the ground and over the rooftops. Your three targets are marked on screen with their distance at all times, and the game ends when all three are down or when the guards get you.</p>
 							<ul>
 								<li><b>Stealth kills</b>: get close behind a guard and stab them; a prompt shows when someone is in range.</li>
@@ -177,6 +177,7 @@
 			<script src="../assets/js/breakpoints.min.js"></script>
 			<script src="../assets/js/util.js"></script>
 			<script src="../assets/js/main.js"></script>
+			<script src="../assets/js/lazyvideo.js"></script>
 			<script src="../assets/js/backnav.js"></script>
 
 	</body>

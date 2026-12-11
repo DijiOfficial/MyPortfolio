@@ -3543,6 +3543,10 @@ input, select, textarea {
 
 	}
 
+/* Width/height attributes only reserve space; keep images scaling with their box */
+img[width][height] { height: auto; }
+video[data-autoplay][width][height] { height: auto; }
+
 /* Screen-reader and search-engine only text */
 .visually-hidden { position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
 h2.h1-size { font-size: 4rem; line-height: 1.1; margin: 0 0 2rem 0; }

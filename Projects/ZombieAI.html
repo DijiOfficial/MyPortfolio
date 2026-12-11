@@ -51,7 +51,7 @@
 						<section class="post">
 							<h1 class="visually-hidden">Zombie Survival AI</h1>
 							<div class="box">
-								<p><span class="image left"><img src="../images/ZombieAI/ZombieAI.jpg" alt="The agent with its field of view, next to a house with a medkit" /></span>The final project of the Gameplay Programming course: program the <b>AI of a survivor</b> in a zombie game provided by the teachers, in <b>C++</b>. I don't control the agent at all. It only knows the rough layout of the world and what is inside its field of view, and it has to decide on its own how to survive as long as possible.<br><br>
+								<p><span class="image left"><img width="1280" height="720" src="../images/ZombieAI/ZombieAI.jpg" alt="The agent with its field of view, next to a house with a medkit" /></span>The final project of the Gameplay Programming course: program the <b>AI of a survivor</b> in a zombie game provided by the teachers, in <b>C++</b>. I don't control the agent at all. It only knows the rough layout of the world and what is inside its field of view, and it has to decide on its own how to survive as long as possible.<br><br>
 								The game gets harder every 60 seconds: more and stronger zombies, fewer useful items, and from stage 3, purge zones that kill everything inside them. The score rewards surviving, hitting and killing zombies and picking up items, and punishes missed shots. My agent's best runs scored between 400 and 500.</p>
 							</div>
 							<hr />
@@ -98,16 +98,16 @@
 								<li><b>Explore</b> houses it hasn't visited yet, or wander when there's nothing else to do.</li>
 							</ul>
 							<p>All the branches share one <b>blackboard</b>: the inventory, the houses still to explore, and the positions of every item it has noticed. That memory is what lets it plan ahead instead of only reacting to what's on screen.</p>
-							<span class="image fit"><img src="../images/ZombieAI/Flowchart.jpg" alt="My first plan for the behaviour tree, with notes" /></span>
+							<span class="image fit"><img loading="lazy" decoding="async" width="1925" height="811" src="../images/ZombieAI/Flowchart.jpg" alt="My first plan for the behaviour tree, with notes" /></span>
 							<p class="align-center"><i>My first plan for the tree, notes included. The final version grew more branches around items and memory.</i></p>
 							<hr />
 
 							<h2>Exploring the world</h2>
 							<p>When nothing urgent is happening, the agent wanders. The framework's wander behaviour picks a random direction each frame, which tends to drift off the map, so I wrote my own: the agent chooses between turning left, going straight or turning right with <b>weighted odds</b>. The closer it gets to the edge of the world while facing away from the centre, the more the weights favour turning back, so it naturally curves around and stays in the playable area.</p>
-							<span class="image right"><img src="../images/ZombieAI/Wander.png" alt="My sketch working out the wander weights near the edge of the world" /></span>
+							<span class="image right"><img loading="lazy" decoding="async" width="1000" height="486" src="../images/ZombieAI/Wander.png" alt="My sketch working out the wander weights near the edge of the world" /></span>
 							<p>Whenever a house comes into view, the agent adds it to a list of houses to explore. It walks to the centre, turns around to look at everything inside, notes the items it finds, and marks the house as explored before moving on. If it later runs out of something, it goes straight back to the house where it saw it.</p>
 							<p>Getting from place to place uses the world's navigation mesh with a seek behaviour, and fleeing uses the same system pointed away from the danger.</p>
-							<div class="clip"><video autoplay muted loop playsinline><source src="../images/ZombieAI/Exploring.mp4" type="video/mp4"></video><p>Wandering into a new area and exploring the houses one after another</p></div>
+							<div class="clip"><video width="1280" height="720" data-autoplay preload="none" muted loop playsinline><source src="../images/ZombieAI/Exploring.mp4" type="video/mp4"></video><p>Wandering into a new area and exploring the houses one after another</p></div>
 							<hr />
 
 							<h2>What I took from it</h2>
@@ -153,6 +153,7 @@
 			<script src="../assets/js/breakpoints.min.js"></script>
 			<script src="../assets/js/util.js"></script>
 			<script src="../assets/js/main.js"></script>
+			<script src="../assets/js/lazyvideo.js"></script>
 			<script src="../assets/js/backnav.js"></script>
 
 	</body>
