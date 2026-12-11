@@ -110,15 +110,25 @@
 
 	};
 
-	// Play initial animations on page load.
-		$window.on('load', function() {
+	// Play initial animations as soon as the page structure is ready
+	// (not on 'load', which waits for every image and video poster).
+		$(function() {
 			window.setTimeout(function() {
 				$body.removeClass('is-preload');
 			}, 100);
 		});
 
-	// Scrolly.
-		$('.scrolly').scrolly();
+	// Scrolly: use the browser's native smooth scroll. The jQuery animation
+	// fought with the CSS "scroll-behavior: smooth" and stuttered.
+		$('.scrolly').on('click', function(event) {
+			var target = document.querySelector(this.getAttribute('href'));
+
+			if (!target)
+				return;
+
+			event.preventDefault();
+			target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+		});
 
 	// Background.
 		// $wrapper._parallax(0.925);
